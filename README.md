@@ -2,6 +2,23 @@
 
 基于 Spring Boot + Vue + MySQL 的会议录音转文字系统，集成企业微信登录和录音文件自动推送功能。
 
+> **AI辅助开发实践项目**：本项目从需求分析、架构设计、代码开发到部署运维，全程使用 Kimi Code、Claude Code、MiniMax 等 AI Agent 工具辅助完成。后端约 8,000 行 Java 代码、前端约 5,000 行 Vue/JS 代码，20+ 个 RESTful API 接口，历时 2 个月迭代开发。
+
+---
+
+## 🤖 AI 工具使用记录
+
+| 工具 | 用途 | 贡献代码量 |
+|-----|------|-----------|
+| **Kimi Code** | 后端业务逻辑、数据库设计、API 开发 | ~60% |
+| **Claude Code** | 架构设计、安全模块（JWT/Security）、复杂逻辑 | ~25% |
+| **MiniMax** | 文档生成、部署脚本编写 | ~10% |
+| **OpenClaw 多Agent系统** | 需求拆解、任务分配、代码审查 | 协作管理 |
+
+> 开发模式：Master Agent 拆解需求 → Coder Agent 编写代码 → Analyst Agent 代码审查 → DocUploader Agent 文档同步
+
+---
+
 ## 技术栈
 
 ### 后端
@@ -254,6 +271,54 @@ java -jar target/meeting-transcribe-1.0.0.jar
 - 后端已配置 CORS，允许所有域名访问
 - 生产环境建议配置具体的允许域名
 
-## 许可证
+## 🚀 生产部署
+
+本项目已部署至多个生产环境：
+
+| 环境 | 服务器 | 用途 |
+|-----|--------|------|
+| 阿里云 | 47.96.21.34 | yunpindemo 演示平台 |
+| 腾讯云 | 43.155.206.116 | OpenClaw 节点 |
+| Hostwinds | 192.255.198.252 | 海外 VPS |
+
+部署方式：
+- 前端：`npm run build` → Nginx 静态资源服务
+- 后端：`mvn clean package` → `java -jar` 运行
+- 进程管理：Supervisor
+- 反向代理：Nginx
+
+---
+
+## 📊 项目统计
+
+- **代码规模**：后端 ~8,000 行 Java，前端 ~5,000 行 Vue/JS
+- **API 数量**：20+ 个 RESTful 接口
+- **数据库表**：10+ 张业务表
+- **迭代周期**：2 个月（需求 → 开发 → 部署）
+- **AI 生成代码占比**：~95%（人工主要负责需求确认和验收）
+
+---
+
+## 🧠 多Agent协作实战经验
+
+本项目依托 **OpenClaw 多Agent协作系统** 完成开发，该系统包含 5 个专职 Agent：
+
+```
+Master Agent（需求拆解与任务派发）
+  ├── Analyst Agent（代码审查与文章分析）
+  ├── Coder Agent（代码编写与Bug修复）
+  ├── Researcher Agent（技术调研与资料收集）
+  └── DocUploader Agent（文档生成与IMA笔记同步）
+```
+
+**核心成果**：
+1. 修复飞书 Bot-to-Bot 通信：新增 `before_tool_call` Hook，实现 `@BotName` → `<at>` 标签自动转换
+2. 消息回传保障：强化 SOUL.md 约束，确保子 Agent 完成任务后必发消息通知
+3. Whitelist 修复：解决 Feishu openID 视角差异问题
+4. IMA 笔记映射系统：建立 IMA 链接与本地 MD 文件的统一映射表
+
+---
+
+## 📄 许可证
 
 MIT License
